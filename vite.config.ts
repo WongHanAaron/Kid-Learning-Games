@@ -3,11 +3,13 @@ import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import path from 'path';
 import { manifest } from './src/pwa/manifest';
+import { BASE } from './src/pwa/base';
 
 export default defineConfig({
-  // MUST match the GitHub Pages subdirectory (= repo name). See
-  // https://WongHanAaron.github.io/Kid-Learning-Games/
-  base: '/Kid-Learning-Games/',
+  // MUST match the GitHub Pages subdirectory (= repo name). Single source of
+  // truth in src/pwa/base.ts — the manifest and navigateFallback derive from
+  // the same constant so they can't drift apart.
+  base: `${BASE}/`,
   resolve: {
     alias: { '@': path.resolve(__dirname, 'src') },
   },
@@ -19,7 +21,7 @@ export default defineConfig({
       manifest,
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
-        navigateFallback: '/Kid-Learning-Games/index.html',
+        navigateFallback: `${BASE}/index.html`,
         runtimeCaching: [
           {
             // Game assets: cache on first play, update in background.

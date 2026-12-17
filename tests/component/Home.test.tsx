@@ -14,7 +14,9 @@ function renderHome() {
 
 test('Home renders the title and every category tab', () => {
   renderHome();
-  expect(screen.getByText('Learning Games')).toBeInTheDocument();
+  // Brand wordmark is two spans ("Launchpad" / "Learning") next to the SVG mark.
+  expect(screen.getByText((t) => t === 'Launchpad')).toBeInTheDocument();
+  expect(screen.getByText((t) => t === 'Learning')).toBeInTheDocument();
   for (const c of CATEGORIES) {
     expect(screen.getByTestId(`category-tab-${c.id}`)).toBeInTheDocument();
   }

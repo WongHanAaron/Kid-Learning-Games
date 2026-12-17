@@ -1,0 +1,43 @@
+name: PWA Live Check
+
+# Verifies the deployed PWA is still installable: manifest present, all icon
+# URLs load, service worker served, start_url loads. Runs after every
+# successful Deploy and daily to catch long-term drift.
+on:
+  workflow_run:
+    workflows: ["Deploy"]
+    types: [completed]
+  schedule:
+    - cron: "0 6 * * *" # daily at 06:00 UTC
+  workflow_dispatch:
+
+jobs:
+  live-check:
+    # Only run when the Deploy actually succeeded.
+    if: >
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Resolve live site URL
+        id: url
+        run: |
+          # GitHub Pages URL is https://<owner>.github.io/<repo>/ (owner lowercased).
+          # The base path must match the repo name exactly, as used by Vite's
+          # `base` and the manifest's start_url.
+          OWNER="$(echo "${GITHUB_REPOSITORY_OWNER}" | tr '[:upper:]' '[:lower:]')"
+          REPO="${GITHUB_REPOSITORY##*/}"
+          echo "url=https://${OWNER}.github.io/${REPO}/" >> "$GITHUB_OUTPUT"
+          echo "base=/${REPO}" >> "$GITHUB_OUTPUT"
+
+      - name: Check live manifest, icons, and service worker
+        env:
+          SITE_URL: ${{ steps.url.outputs.url }}
+          BASE: ${{ steps.url.outputs.base }}
+        run: |
+          node scripts/pwa-live-check.mjs
