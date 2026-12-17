@@ -3,6 +3,7 @@ name: Deploy
 on:
   push:
     branches: [main]
+  workflow_dispatch:
 
 # Required for actions/deploy-pages to write to the Pages site.
 permissions:
