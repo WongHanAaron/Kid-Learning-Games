@@ -1,0 +1,147 @@
+:root {
+  --bg: #4a90d9;
+  --card-bg: #ffffff;
+  --text: #1a2b4a;
+  --accent: #ffcc00;
+  font-family: system-ui, 'Segoe UI', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.home,
+.category,
+.game-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+h1 {
+  color: #fff;
+}
+
+.category-nav {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.category-tab {
+  padding: 0.5rem 1rem;
+  background: var(--card-bg);
+  color: var(--text);
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.category-tab.active {
+  background: var(--accent);
+}
+
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.game-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1rem;
+  background: var(--card-bg);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  text-align: left;
+  font-size: 1rem;
+}
+
+.game-card:hover {
+  outline: 3px solid var(--accent);
+}
+
+.game-card-icon {
+  font-size: 2rem;
+}
+
+.game-card-title {
+  font-weight: 700;
+}
+
+.game-card-desc {
+  color: #555;
+  font-size: 0.9rem;
+}
+
+.back-link {
+  color: #fff;
+  text-decoration: none;
+  display: inline-block;
+  margin-bottom: 0.5rem;
+}
+
+.game-canvas-host {
+  width: 100%;
+  min-height: 240px;
+  background: #000;
+  border-radius: 8px;
+}
+
+.game-shell {
+  position: relative;
+}
+
+.game-shell-bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+  color: #fff;
+}
+
+.shell-btn {
+  padding: 0.4rem 0.8rem;
+  background: var(--card-bg);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.shell-title {
+  font-weight: 700;
+  font-size: 1.2rem;
+  margin: 0;
+}
+
+.hud {
+  display: flex;
+  gap: 1rem;
+  margin-left: auto;
+  font-weight: 600;
+}
+
+.win-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: rgba(0, 0, 0, 0.7);
+  border-radius: 8px;
+  color: #fff;
+  font-size: 1.5rem;
+}
