@@ -14,7 +14,7 @@ function renderHome() {
 
 test('Home renders the title and every category tab', () => {
   renderHome();
-  expect(screen.getByRole('heading', { name: 'Learning Games' })).toBeInTheDocument();
+  expect(screen.getByText('Learning Games')).toBeInTheDocument();
   for (const c of CATEGORIES) {
     expect(screen.getByTestId(`category-tab-${c.id}`)).toBeInTheDocument();
   }

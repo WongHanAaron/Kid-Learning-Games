@@ -26,7 +26,7 @@ function renderCard(id: string) {
 
 test('GameCard click navigates to the game route', () => {
   renderCard('shape-sort');
-  fireEvent.click(screen.getByTestId('game-card-shape-sort'));
+  fireEvent.click(screen.getByTestId('play-shape-sort'));
   expect(screen.getByTestId('at-game')).toBeInTheDocument();
   expect(screen.queryByTestId('at-home')).not.toBeInTheDocument();
 });

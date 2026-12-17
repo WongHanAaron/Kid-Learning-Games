@@ -23,5 +23,9 @@ export interface GameMeta {
   category: string;
   description: string;
   icon: string;
+  glyph?: string;
+  tags?: string[];
+  accentColor?: string;
+  featured?: boolean;
   load: () => Promise<{ default: (options: GameOptions) => GameHandle }>;
 }

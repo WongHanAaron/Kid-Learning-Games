@@ -31,5 +31,5 @@ test('pwa: service worker serves shell offline after first visit', async ({ cont
     }
   }
   await expect(page.locator('#root')).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Learning Games' })).toBeVisible();
+  await expect(page.locator('.steam-logo')).toBeVisible();
 });

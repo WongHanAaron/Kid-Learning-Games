@@ -30,8 +30,8 @@ test('flow: browse + seam + shape-sort + offline + memory-match (v5)', async ({ 
   await expect(page.getByTestId('game-card-shape-sort')).toBeVisible();
   await expect(page.getByTestId('game-card-memory-match')).not.toBeVisible();
 
-  // Clicking a game card navigates to the game page.
-  await page.getByTestId('game-card-shape-sort').click();
+  // Clicking a game card's Play button navigates to the game page.
+  await page.getByTestId('play-shape-sort').click();
   await expect(page).toHaveURL(/\/games\/shape-sort/);
   await expect(page.getByRole('heading', { name: 'Shape Sort' })).toBeVisible();
 
